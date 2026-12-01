@@ -64,6 +64,18 @@ export function createParser(
       },
     )
     .command(
+      ["sent", "late"],
+      "gets the top 10 closest, but late, e.g: `/1337 sent`",
+      (yargs) =>
+        yargs.option("worst", {
+          type: "boolean",
+          description: "give the worst late leets instead of the closest",
+        }),
+      (args) => {
+        return commands.handleLate(command, client, args.worst ?? false);
+      },
+    )
+    .command(
       "scoreboard",
       "gets the scoreboard, either all time or detailed for current month",
       (yargs) =>
